@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: minho-agent
+    runtime: docker
+    # 루트의 멀티스테이지 Dockerfile 사용
+    dockerfilePath: ./Dockerfile
+    # Render가 자동으로 PORT 환경변수를 주입하므로 별도 설정 불필요
+    healthCheckPath: /api/health
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false   # Render 대시보드에서 직접 입력
+      - key: PYTHON_VERSION
+        value: "3.11"

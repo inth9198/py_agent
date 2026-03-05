@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+
+# Node
+frontend/node_modules/
+frontend/dist/
+
+# 환경 변수 (Render 대시보드에서 설정)
+.env
+
+# 기타
+.git/
+.cursor/
+*.md

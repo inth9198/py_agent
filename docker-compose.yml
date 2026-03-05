@@ -1,0 +1,31 @@
+services:
+  # ── FastAPI 백엔드 ───────────────────────────────────────────────────────
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile.dev
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app         # 코드 변경 시 자동 반영
+    env_file:
+      - .env
+    environment:
+      - PYTHONDONTWRITEBYTECODE=1
+      - PYTHONUNBUFFERED=1
+    command: uvicorn app:app --host 0.0.0.0 --port 8000 --reload
+
+  # ── Vite 프론트엔드 (dev server) ─────────────────────────────────────────
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.dev
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend/src:/app/src   # 소스 변경 시 HMR 반영
+    environment:
+      - VITE_API_URL=             # 빈 값 → 상대 경로(/api/...) 사용
+    depends_on:
+      - backend
+    command: npm run dev -- --host 0.0.0.0
